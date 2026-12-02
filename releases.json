@@ -1,0 +1,98 @@
+{
+  "updatedAt": "2026-12-02",
+  "note": "Tracklists from official full-album videos and catalog providers. Metrics are available only for explicitly tracked songs. A song that appears on multiple releases is not counted twice in the cross-release overview.",
+  "releases": [
+    {
+      "id": "no",
+      "title": "NỔ",
+      "type": "Album",
+      "year": 2026,
+      "date": "2026-01-05",
+      "subtitle": "Album phòng thu · Wren Evans & itsnk",
+      "source": "https://www.youtube.com/watch?v=hlf95p9JAGA",
+      "tracks": [
+        "Thu Đợi",
+        "Không Thử Sao Biết",
+        "Ngủ Quên",
+        "Chờ Trong Trăng",
+        "144",
+        "gắn bó né tránh sợ hãi (interlude)",
+        "Vừa Tìm Thấy Đã Đánh Mất",
+        "mưa chưa tạnh (interlude)",
+        "Gió Đưa Tình",
+        "Yêu 4 Real",
+        "Nội Bài",
+        "Nổ không?"
+      ]
+    },
+    {
+      "id": "loichoi",
+      "title": "LOI CHOI: The Neo Pop Punk",
+      "type": "Album",
+      "year": 2023,
+      "date": "2023-12-17",
+      "subtitle": "Album phòng thu · Wren Evans & itsnk",
+      "source": "https://www.youtube.com/watch?v=A8C71-mSkAk",
+      "tracks": [
+        "Phóng Đổ Tim Em",
+        "Call Me",
+        "Cầu Vĩnh Tuy",
+        "Từng Quen",
+        "bé ơi từ từ",
+        "Lối Chơi (Interlude)",
+        "Tình Yêu Vĩ Mô",
+        "Việt Kiều",
+        "ĐĐĐ",
+        "Quyền Anh",
+        "Tò Te Tí"
+      ]
+    },
+    {
+      "id": "chaatmd",
+      "title": "Chiều Hôm Ấy Anh Thấy Màu Đỏ",
+      "type": "EP",
+      "year": 2022,
+      "date": "2022-12-08",
+      "subtitle": "EP · 8 ca khúc",
+      "source": "https://www.youtube.com/watch?v=aJuNOW1KsJU",
+      "tracks": [
+        "Chiều Hôm Ấy (Intro)",
+        "Cơn Đau",
+        "Anh Thấy (Interlude)",
+        "Gặp May",
+        "Thích Em Hơi Nhiều",
+        "Trao",
+        "Màu Đỏ (Interlude)",
+        "Mấy Khi"
+      ]
+    },
+    {
+      "id": "vietkieu",
+      "title": "Việt Kiều Đi Vào Club",
+      "type": "Album / Remix",
+      "year": 2023,
+      "date": "2023-07-10",
+      "subtitle": "Ấn phẩm 9 bản · Chưa xác minh tên từng bản phối",
+      "source": "https://music.apple.com/us/album/vi%E1%BB%87t-ki%E1%BB%81u-%C4%91i-v%C3%A0o-club/1696240338",
+      "expectedCount": 9,
+      "tracks": []
+    },
+    {
+      "id": "tinhha",
+      "title": "Tinh Hà Say Hi — Các tiết mục có Wren Evans",
+      "type": "Chương trình / EP",
+      "year": 2026,
+      "date": null,
+      "subtitle": "Tập hợp các tiết mục có Wren Evans tham gia, không phải album solo",
+      "source": "https://music.apple.com/us/artist/wren-evans/1481985767",
+      "tracks": [
+        "IDNAT (Im Đợi Người Anh Thương)",
+        "MVP (Mưa Vội Phóng)",
+        "SECRET",
+        "5 THÁNG",
+        "BỨC TRANH THÁNG SÁU",
+        "YEU"
+      ]
+    }
+  ]
+}

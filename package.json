@@ -1,0 +1,1 @@
+{"name":"wren-stats-cloudflare-pages","private":true,"type":"module","scripts":{"check":"node --check public/app.js && node --check functions/api/youtube.js"}}
