@@ -1,3 +1,4 @@
+
 name = "wren-stats-daily-collector"
 main = "index.js"
 compatibility_date = "2026-12-03"
@@ -8,3 +9,4 @@ crons = ["20 1 * * *"]
 [[kv_namespaces]]
 binding = "WREN_KV"
 id = "1a9fe66801424c00bdd2336f7f0af162"
+
