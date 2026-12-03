@@ -1,0 +1,7 @@
+WREN STATS - 30-PHUT
+1. Trên GitHub di2811/wren-stats-cloudflare, mở worker/wrangler.toml, thay NOI DUNG bằng bản trong ZIP, commit vào main.
+2. Mở functions/api/spotify.js, thay NOI DUNG bằng bản trong ZIP, commit vào main.
+3. Cloudflare Pages và Worker dùng chung repository và tự triển khai nếu đã liên kết. Kiểm tra 2 deployments đều Success.
+4. Worker cần Secret YOUTUBE_API_KEY và binding WREN_KV. Pages cần cùng binding WREN_KV.
+5. Mở /api/spotify để xem sourceDate, fetchedAt, cache, warning. Đây là thời gian KIEM TRA mỗi 30 phút, không phải Spotify cập nhật stream mỗi 30 phút.
+6. Mở Worker Observability để phát hiện lỗi Kworb. Không coi số liệu cũ là số liệu hôm nay.
