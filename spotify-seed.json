@@ -1,0 +1,245 @@
+{
+  "source": "Kworb - Wren Evans Spotify Top Songs",
+  "sourceUrl": "https://kworb.net/spotify/artist/5M3ffmRiOX9Q8Y4jNeR5wu_songs.html",
+  "sourceDate": "2026-11-25",
+  "fetchedAt": null,
+  "kind": "public_snapshot",
+  "note": "Bảng số liệu nguồn được ghi nhận ngày 25/11/2026, không phải dữ liệu Spotify API trực tiếp; daily là mức ngày nguồn công bố, không phải chênh lệch được tính từ hai lần đo.",
+  "tracks": [
+    {
+      "name": "Từng Quen",
+      "streams": 72542779,
+      "daily": 46441
+    },
+    {
+      "name": "Thích Em Hơi Nhiều",
+      "streams": 46314283,
+      "daily": 10972
+    },
+    {
+      "name": "Tò Te Tí",
+      "streams": 31419744,
+      "daily": 25986
+    },
+    {
+      "name": "Phóng Đổ Tim Em",
+      "streams": 26853990,
+      "daily": 8679
+    },
+    {
+      "name": "bé ơi từ từ",
+      "streams": 22233658,
+      "daily": 9029
+    },
+    {
+      "name": "Call Me",
+      "streams": 21822013,
+      "daily": 6526
+    },
+    {
+      "name": "Cầu Vĩnh Tuy",
+      "streams": 14480062,
+      "daily": 7162
+    },
+    {
+      "name": "Thu Đợi",
+      "streams": 13743504,
+      "daily": 32621
+    },
+    {
+      "name": "Để Ý",
+      "streams": 12726762,
+      "daily": 6017
+    },
+    {
+      "name": "Fashion Tán Gái",
+      "streams": 10336051,
+      "daily": 2314
+    },
+    {
+      "name": "SECRET",
+      "streams": 9879023,
+      "daily": 55347
+    },
+    {
+      "name": "Dám Rực Rỡ",
+      "streams": 9622014,
+      "daily": 4104
+    },
+    {
+      "name": "Quyền Anh",
+      "streams": 7107811,
+      "daily": 2932
+    },
+    {
+      "name": "Cơn Đau",
+      "streams": 7062202,
+      "daily": 1445
+    },
+    {
+      "name": "Vừa Tìm Thấy Đã Đánh Mất",
+      "streams": 6811252,
+      "daily": 9627
+    },
+    {
+      "name": "Tình Yêu Vĩ Mô",
+      "streams": 6576831,
+      "daily": 3075
+    },
+    {
+      "name": "MVP",
+      "streams": 5965521,
+      "daily": 26247
+    },
+    {
+      "name": "Việt Kiều",
+      "streams": 5829125,
+      "daily": 1841
+    },
+    {
+      "name": "Gió Đưa Tình",
+      "streams": 5622959,
+      "daily": 6739
+    },
+    {
+      "name": "Lối Chơi (Interlude)",
+      "streams": 5460574,
+      "daily": 1887
+    },
+    {
+      "name": "ĐĐĐ",
+      "streams": 5334543,
+      "daily": 2304
+    },
+    {
+      "name": "IDNAT",
+      "streams": 4470165,
+      "daily": 15865
+    },
+    {
+      "name": "Không Thử Sao Biết",
+      "streams": 3567673,
+      "daily": 5671
+    },
+    {
+      "name": "Như Hoa Mùa Xuân",
+      "streams": 3071678,
+      "daily": 2210
+    },
+    {
+      "name": "5 THÁNG",
+      "streams": 2934366,
+      "daily": 17215
+    },
+    {
+      "name": "144",
+      "streams": 2225140,
+      "daily": 3489
+    },
+    {
+      "name": "Ngủ Quên",
+      "streams": 1906850,
+      "daily": 2686
+    },
+    {
+      "name": "Cứu Lấy Âm Nhạc",
+      "streams": 1885939,
+      "daily": 1297
+    },
+    {
+      "name": "Chờ Trong Trăng",
+      "streams": 1818615,
+      "daily": 2676
+    },
+    {
+      "name": "mưa chưa tạnh (interlude)",
+      "streams": 1491029,
+      "daily": 2407
+    },
+    {
+      "name": "Nội Bài",
+      "streams": 1434997,
+      "daily": 2440
+    },
+    {
+      "name": "gắn bó né tránh sợ hãi (interlude)",
+      "streams": 1407142,
+      "daily": 1740
+    },
+    {
+      "name": "YEU",
+      "streams": 1385943,
+      "daily": 9000
+    },
+    {
+      "name": "Yêu 4 Real",
+      "streams": 1302656,
+      "daily": 1474
+    },
+    {
+      "name": "Gặp May",
+      "streams": 1041603,
+      "daily": 394
+    },
+    {
+      "name": "Nổ không?",
+      "streams": 1031937,
+      "daily": 1179
+    },
+    {
+      "name": "Vì Anh Quá Đẹp Trai",
+      "streams": 879645,
+      "daily": 38401
+    },
+    {
+      "name": "BỨC TRANH THÁNG SÁU",
+      "streams": 758301,
+      "daily": 6123
+    },
+    {
+      "name": "Vùng Trời Bình Yên",
+      "streams": 656506,
+      "daily": 69
+    },
+    {
+      "name": "NÓI EM NGHE... - INTERLUDE",
+      "streams": 511263,
+      "daily": 1397
+    },
+    {
+      "name": "CỦA ANH - OUTRO",
+      "streams": 476503,
+      "daily": 1221
+    },
+    {
+      "name": "Thích Em Hơi Nhiều - The Goodboi Flip",
+      "streams": 307473,
+      "daily": 61
+    },
+    {
+      "name": "Trao - A COLORS SHOW",
+      "streams": 301547,
+      "daily": 56
+    },
+    {
+      "name": "Việt Kiều Đi Vào Club - ICONIC. Remix",
+      "streams": 275107,
+      "daily": 140
+    },
+    {
+      "name": "Việt Kiều Đi Vào Club - Duy Tuan Remix",
+      "streams": 245014,
+      "daily": 25
+    },
+    {
+      "name": "Fashion Tán Gái - live from GENfest 23",
+      "streams": 134140,
+      "daily": 19
+    },
+    {
+      "name": "Cá Tính",
+      "streams": 121121,
+      "daily": 37
+    }
+  ]
+}
