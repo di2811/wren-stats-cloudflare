@@ -3,9 +3,8 @@ main = "index.js"
 compatibility_date = "2026-12-03"
 
 [triggers]
-crons = ["20 1 * * *"]  # 08:20 Asia/Bangkok (01:20 UTC)
+crons = ["20 1 * * *"]
 
 [[kv_namespaces]]
 binding = "WREN_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
-# YOUTUBE_API_KEY: add via Cloudflare Secret, not in file
+id = "1a9fe66801424c00bdd2336f7f0af162"
