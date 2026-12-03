@@ -1,57 +1,62 @@
-# WREN STATS · Cloudflare Pages Edition
+# WREN STATS — Daily Analytics (Cloudflare Pages)
 
-Website fan-made theo dõi YouTube Views, Spotify (dữ liệu nhập có nguồn), album & EP, các tiết mục Tinh Hà Say Hi. Giao diện đỏ, không hình nghệ sĩ/mascot. Có ảnh thumbnail video YouTube khi truy cập, nút liên kết YouTube/Spotify, responsive.
+Bản nâng cấp giao diện đỏ, không ảnh idol và không mascot. Dành cho dashboard fan-made Wren Evans: tất cả bài trong các album/EP và các tiết mục được ghi trong `public/data/releases.json`, video YouTube được xác minh ID, dữ liệu Spotify Kworb theo ngày nguồn.
 
-## 1. Cấu trúc — quan trọng
+## Tải lên GitHub & Cloudflare Pages
+
+**Cách ít lỗi nhất:** tạo repository mới trong GitHub hoặc dùng GitHub Desktop để chép **toàn bộ nội dung thư mục này** vào thư mục repo và commit. Không tải file ZIP nguyên vẹn lên GitHub, không đổi tên file bằng cách nhập thêm các thư mục lồng nhau.
+
+Cấu trúc quan trọng:
 
 ```
-wren-cloudflare/
-├── public/
-│   ├── index.html
-│   ├── styles.css
-│   ├── app.js
-│   ├── _routes.json
-│   └── data/
-│       ├── releases.json
-│       └── spotify.json
-├── functions/
-│   └── api/
-│       └── youtube.js
-├── package.json
-└── README.md
+public/
+  index.html
+  app.js
+  styles.css
+  _routes.json
+  data/
+    releases.json
+    spotify.json
+    spotify-seed.json
+    videos.json
+functions/
+  api/
+    youtube.js
+    spotify.js
+lib/
+  collect.js
+worker/                    (TÙY CHỌN - cron thật)
+  index.js
+  wrangler.example.toml
 ```
 
-**Không** đưa `functions` vào `public`. Không đổi tên `.js`, không tạo thêm thư mục bọc bên ngoài khi upload GitHub. **Không** đưa API Key vào GitHub hoặc vào file `public`.
+Trong Cloudflare: **Workers & Pages → Pages → Connect to Git** → repository đã chứa các file ở trên → Framework: None; Build command: để trống; Output directory: `public`; Root directory: để trống. Khi commit lên `main`, Pages sẽ build lại.
 
-## 2. Đăng Cloudflare Pages từ GitHub
+### Cấu hình YouTube
 
-1. Giải nén ZIP. Mở GitHub → New repository (ví dụ `wren-stats-cloudflare`). Đưa **toàn bộ nội dung bên trong** thư mục `wren-cloudflare` lên repository, giữ đúng cấu trúc trên. Tại trang gốc GitHub phải nhìn thấy hai thư mục `public` và `functions`.
-2. Mở https://dash.cloudflare.com/ → **Workers & Pages → Create application → Pages → Connect to Git** (tên nút có thể khác chút tùy giao diện). Cho phép Cloudflare đọc repo vừa tạo, chọn nhánh `main`.
-3. Framework preset: **None**; Root directory: để trống; **Build command**: `exit 0` (hoặc để trống nếu cho phép); **Build output directory**: `public`.
-4. Chọn **Save and Deploy**. Web nhận URL dạng `https://<ten>.pages.dev`.
-5. Cloudflare → Workers & Pages → dự án Pages → **Settings → Variables and Secrets → Add** (giao diện cũ: Environment variables). Thêm **Secret** tên **`YOUTUBE_API_KEY`** với *value* là khóa API của bạn trong Google Cloud. Áp dụng Production. **Deploy lại từ GitHub** để chắc chắn cấu hình đã nhận.
-6. YouTube Data API v3 phải được Enable trên đúng Google Cloud project. Khóa cần được giới hạn API restrictions = YouTube Data API v3. Nếu trước đây dùng *Website/HTTP referrer restrictions* trên Netlify thì khóa có thể bị YouTube từ chối khi gọi từ Cloudflare Worker; cần thay bằng một khóa phù hợp cho máy chủ và chỉ giới hạn API, kiểm soát quota, giữ khóa bí mật.
-7. Kiểm tra `https://<ten>.pages.dev/api/youtube`. Thành công trả `{"ok":true,"videos":[...]}`. Thiếu khóa trả `MISSING_KEY`, khóa sai trả `YOUTUBE_API_ERROR`; 404 nghĩa là `functions/api/youtube.js` chưa được triển khai đúng.
-8. Mở trang chính, bấm **Làm mới view**. Người xem không cần API Key; máy chủ dùng bộ đệm 15 phút để tiết kiệm quota.
+Cloudflare Pages → Settings → Variables and Secrets → Production → thêm **Secret** `YOUTUBE_API_KEY`, giá trị là API key của Google Cloud được hạn chế ở **YouTube Data API v3**. Không đưa key vào GitHub. Triển khai lại sau khi thêm Secret. Mở `https://<domain>.pages.dev/api/youtube` để xem JSON. Nếu key cũ từng lộ công khai, thu hồi key cũ trong Google Cloud.
 
-## 3. Spotify stream
+### Cách tự cập nhật và tính tăng/giảm
 
-Spotify Web API không cung cấp tổng lượt stream từng bài theo cách tương đương YouTube views. `public/data/spotify.json` chứa danh sách bài; các trường `streams:null` sẽ hiển thị **Chưa có stream** thay vì số bịa. Khi có số liệu đáng tin cậy, thay `null` bằng số nguyên, cập nhật `updatedAt`/`source`, commit và Cloudflare tự cập nhật bản web mới. Phải ghi rõ ngày chụp số liệu. Link từng bài mở tìm kiếm trên Spotify, tránh đoán sai Track ID.
+1. **Nếu chỉ triển khai Pages, chưa liên kết KV:** YouTube được đọc trực tiếp mỗi lần gọi API; Spotify được thử lấy Kworb, khi không thành công sẽ hiển thị dữ liệu snapshot **25/11/2026**, đánh dấu là dữ liệu cũ. **Không có lịch sử qua các ngày**, nên cột tăng từ lần trước sẽ là `—`. Không nên mô tả cách này là tự đồng bộ định kỳ.
+2. **Để lưu mốc ngày:** tạo Cloudflare **Workers KV namespace**, ví dụ `WREN_STATS_DAILY`. Vào Pages → Settings → Bindings → **Add → KV namespace**, bind với biến chính xác `WREN_KV`. Redeploy. Một lần mở API trong ngày sẽ kiểm tra và lưu snapshot; các lượt tiếp theo dùng cache của ngày. Nếu nguồn Kworb chưa công bố ngày mới, nó không tạo số liệu tăng giả.
+3. **Để tự chạy hằng ngày kể cả không ai mở web:** tạo thêm **Cloudflare Worker** riêng từ `worker/index.js` và cấu hình cron ở `worker/wrangler.example.toml`. Đổi tên file thành `wrangler.toml`, thay `REPLACE_WITH_YOUR_KV_NAMESPACE_ID` bằng ID KV vừa tạo, thêm secret YouTube qua `npx wrangler secret put YOUTUBE_API_KEY` cho Worker. Cả Worker và Pages phải trỏ **cùng namespace KV** với binding tên `WREN_KV`. Deploy Worker bằng `npx wrangler deploy -c worker/wrangler.toml` khi chạy ở thư mục gốc. File config dùng `main = "index.js"` tương đối từ thư mục `worker/`. Cron `20 1 * * *` = khoảng **08:20 giờ Việt Nam** mỗi ngày. **Cloudflare Pages không tự có cron**; cần Worker này để chạy không cần người truy cập.
 
-## 4. Thumbnail và album
+**Giới hạn:** Kworb là bên thứ ba, có thể chậm cập nhật, đổi HTML hoặc chặn truy cập tự động. Dữ liệu lấy từ Kworb là stream do nguồn này công bố, không phải Spotify Web API. `daily` là stream/ngày từ nguồn. `dailyChange` là thay đổi của chỉ số `daily` giữa hai ngày nguồn; *giảm tốc* không phải giảm tổng stream. `deltaSincePrevious` là tổng stream/view chênh lệch giữa **hai ngày nguồn khác nhau**. Không suy diễn số ngày chưa có mẫu.
 
-Ảnh YouTube dùng `i.ytimg.com/vi/<video-id>/mqdefault.jpg`; chỉ chính xác với video ID tương ứng. Bìa phát hành dùng ảnh thumbnail video full album nếu file `releases.json` có URL video nguồn. Không gán ảnh của ca khúc khác khi chưa có link xác minh.
+## Dữ liệu bài hát, view theo album
 
-## 5. Chạy thử, kiểm thử
+- `public/data/releases.json`: album/EP và tracklist.
+- `public/data/spotify-seed.json`: 47 bài từ Kworb snapshot **2026-11-25** (ngày nguồn, không phải ngày hiện tại).
+- `public/data/videos.json` / `lib/collect.js`: video ID YouTube đã xác minh/đang theo dõi. Chỉ những bài có video ID này mới có số view; các bài còn lại hiển thị `—` và nút tìm YouTube. **Không phân bổ số lượt xem của video full album cho từng bài.**
+- Ảnh thumbnail chỉ cho video có ID, không gán ảnh bài khác nếu chưa xác minh; các bài chưa có ảnh riêng dùng hình ký hiệu ♪.
 
-Trình duyệt cần HTTP server: `python3 -m http.server 8080 --directory public` rồi mở `http://localhost:8080`. **Trang tĩnh sẽ không có API YouTube** khi chạy bằng Python; phải deploy Cloudflare hoặc dùng Wrangler để thử Function.
+## Xử lý lỗi
 
-Kiểm tra syntax: `npm run check` (Node 18+). Nếu có Wrangler: `npx wrangler pages dev public --binding YOUTUBE_API_KEY=YOUR_KEY` (chỉ dùng trên máy cá nhân; không commit khóa). Tránh viết key vào lịch sử terminal trên máy dùng chung.
+- `/api/youtube` trả `MISSING_KEY`: lưu Secret `YOUTUBE_API_KEY` đúng môi trường Production và redeploy.
+- `/api/youtube` báo 403: kiểm tra hạn chế key/quota Google Cloud.
+- `/api/spotify` báo 502: nguồn Kworb không truy cập được; giao diện dùng snapshot có **ngày 25/11/2026** và cảnh báo.
+- Không thấy tăng/giảm ngày: chưa có **hai snapshot ngày nguồn khác nhau** hoặc chưa cấu hình KV. Không có dữ liệu quá khứ thì không thể tự dựng biểu đồ trung thực.
+- Website báo 404 cho API: cần đúng `functions/api/youtube.js` và `functions/api/spotify.js` ở root GitHub, cùng cấu hình Pages (không phải Workers trực tiếp).
 
-## 6. Lưu ý quan trọng
-
-- Website là fan-made, không trực thuộc nghệ sĩ, YouTube hoặc Spotify.
-- View tổng là tổng của **video YouTube được khai báo**, không phải mọi video của nghệ sĩ trên toàn nền tảng.
-- Stream cùng một bài trên nhiều phát hành cần tránh cộng trùng; số stream của track không phải tự động chia cho từng album.
-- Không được tải nguyên ZIP vào vị trí root GitHub như một file; phải tải các file sau khi giải nén, giữ thư mục.
-- Dự án Netlify cũ không bị ảnh hưởng.
+Các script không chứa API Key cá nhân. Để kiểm tra cú pháp: `npm run check`.

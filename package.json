@@ -1,1 +1,1 @@
-{"name":"wren-stats-cloudflare-pages","private":true,"type":"module","scripts":{"check":"node --check public/app.js && node --check functions/api/youtube.js"}}
+{"name":"wren-stats-daily-cloudflare","private":true,"version":"2.0.0","type":"module","scripts":{"check":"node --check public/app.js && node --check functions/api/youtube.js && node --check functions/api/spotify.js && node --check lib/collect.js && node --check worker/index.js"}}

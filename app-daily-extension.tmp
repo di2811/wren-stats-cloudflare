@@ -1,0 +1,49 @@
+// Optional Cloudflare KV snapshots. The YouTube live API continues to work independently.
+const ytSortEl=document.querySelector('#ytSort'),spSortEl=document.querySelector('#spSort');
+ytSortEl.addEventListener('change',renderVideos);
+spSortEl.addEventListener('change',renderSpotify);
+const currentSnapshot=()=>dailyData?.current||{};
+const spotifySnapshot=()=>currentSnapshot().spotify||{};
+const youtubeSnapshot=()=>currentSnapshot().youtube||{};
+const lastGoodDaily=(x)=>Number.isFinite(x)?x:null;
+const dailyLookup=(items,name)=>items.find(v=>trackKey(v.name)===trackKey(name)||trackKey(v.name).startsWith(trackKey(name)+' '));
+const ytDaily=v=>dailyData?.daily?.youtube?.[v.id]??null;
+const spSnapshot=v=>dailyLookup(spotifySnapshot().tracks||[],v.name)||{};
+const spDaily=v=>dailyData?.daily?.spotify?.[trackKey(v.name)]??null;
+const growthText=(val,unit)=>Number.isFinite(val)?`${val>=0?'+':''}${fmt(val)} ${unit}`:'Chưa có 2 ngày';
+const bySort=(arr,mode,main,daily)=>arr.sort((a,b)=>{if(mode==='name')return a.name.localeCompare(b.name,'vi');const val=x=>mode==='views'||mode==='streams'?main(x):mode==='daily'?daily(x)?.daily:daily(x)?.change;return (Number.isFinite(val(b))?val(b):-Infinity)-(Number.isFinite(val(a))?val(a):-Infinity)});
+
+function renderVideos(){
+ const search=norm($('#videoSearch').value);
+ const all=videos.filter(v=>(ytFilter==='all'||v.group===ytFilter)&&norm(v.name+' '+(v.title||'')+' '+v.group).includes(search));
+ const ordered=bySort([...all],ytSortEl.value,v=>v.views,ytDaily);
+ $('#ytCount').textContent=fmt(all.length)+' video';
+ $('#videoList').innerHTML=ordered.map((v,i)=>{const d=ytDaily(v);return `<div class="video-card"><span class="video-rank">${String(i+1).padStart(2,'0')}</span><a href="${ytUrl(v.id)}" target="_blank" rel="noopener"><img class="thumb" loading="lazy" src="${thumb(v.id)}" alt="Thumbnail ${esc(v.name)}"></a><div class="video-details"><b>${esc(v.name)}</b><small>${esc(v.group)}</small><a class="external-btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">YouTube ↗</a></div><div class="metric-stack"><strong>${fmt(v.views)} view</strong><small class="growth ${Number.isFinite(d?.daily)?'':'unknown'}">${growthText(d?.daily,'view/ngày')}</small><small>So với hôm trước: ${growthText(d?.change,'')}</small></div></div>`}).join('')||'<p class="placeholder">Không tìm thấy video.</p>';
+ const top=[...videos].filter(v=>Number.isFinite(v.views)).sort((a,b)=>b.views-a.views).slice(0,5);
+ $('#topVideo').innerHTML=top.length?top.map((v,i)=>`<a href="${ytUrl(v.id)}" target="_blank" rel="noopener" class="top-item"><span class="rank">${i+1}</span><img src="${thumb(v.id)}" alt=""><div><strong>${esc(v.name)}</strong><small>${fmt(v.views)} view</small></div><span>↗</span></a>`).join(''):'<p class="placeholder">Chưa có view YouTube.</p>';
+}
+function renderSpotify(){
+ const search=norm($('#spSearch').value);
+ const visible=spotify.filter(v=>(spFilter==='all'||v.group===spFilter)&&norm(v.name).includes(search));
+ const all=bySort([...visible],spSortEl.value,v=>spSnapshot(v).streams??v.streams,spDaily);
+ $('#spCount').textContent=fmt(visible.length)+' bài hát';
+ $('#spotifyList').innerHTML=all.map(v=>{const s=spSnapshot(v),d=spDaily(v),total=Number.isFinite(s.streams)?s.streams:v.streams;return `<div class="spotify-row"><div class="spotify-art">♫</div><div class="sp-details"><strong>${esc(v.name)}</strong><small>${esc(v.group)}</small></div><div class="sp-streams"><strong>${fmt(total)}</strong><span>${Number.isFinite(total)?'stream':'Chưa có dữ liệu'}</span><span class="growth ${Number.isFinite(d?.daily)?'':'unknown'}">${growthText(d?.daily,'/ngày')}</span><span>Xu hướng: ${growthText(d?.change,'')}</span></div><a class="sp-open" href="${spUrl(v.name)}" target="_blank" rel="noopener">Spotify ↗</a></div>`}).join('')||'<p class="placeholder">Không tìm thấy bài.</p>';
+}
+function renderReleases(){
+ const search=norm($('#releaseSearch').value);const list=releases.filter(r=>{const cat=(r.id==='tinhha'?'show':r.type==='EP'?'ep':(r.type||'').toLowerCase().includes('album')?'album':'other');return (releaseFilter==='all'||releaseFilter===cat)&&norm(r.title+' '+(r.tracks||[]).join(' ')).includes(search)});
+ $('#releaseGrid').innerHTML=list.map(r=>{const tracks=r.tracks||[];const spotifyTotals=tracks.map(n=>{const sp=matchTrack(n);const ss=sp?spSnapshot(sp):{};return Number.isFinite(ss.streams)?ss.streams:sp?.streams}).filter(Number.isFinite);const cover=albumThumb(r);const sum=spotifyTotals.reduce((a,b)=>a+b,0);
+ const rows=tracks.map((name,i)=>{const yt=videos.find(v=>trackKey(v.name)===trackKey(name)||((r.id==='tinhha')&&trackKey(name).startsWith(trackKey(v.name))));const sp=matchTrack(name),spSnap=sp?spSnapshot(sp):{},spD=sp?spDaily(sp):null,ytD=yt?ytDaily(yt):null;const ytLink=yt?ytUrl(yt.id):`https://www.youtube.com/results?search_query=${encodeURIComponent(name+' Wren Evans')}`;
+ return `<div class="track-row"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="track-name">${esc(name)}<small class="source-note">${yt?'Video được theo dõi':'Chưa có video ID xác minh'}</small></span><span class="release-track-stats"><span>▶ ${fmt(yt?.views)} view</span><span>${growthText(ytD?.daily,'view/ngày')}</span><span>♫ ${fmt(Number.isFinite(spSnap.streams)?spSnap.streams:sp?.streams)}</span><span>${growthText(spD?.daily,'stream/ngày')}</span></span><span class="track-actions"><a href="${ytLink}" target="_blank" rel="noopener" title="YouTube">▶</a><a href="${spUrl(name)}" target="_blank" rel="noopener" title="Spotify">♫</a></span></div>`}).join('');
+ return `<article class="release-card"><div class="release-main">${cover?`<img class="release-cover" loading="lazy" src="${cover}" alt="Ảnh bìa ${esc(r.title)}">`:`<div class="release-cover" style="display:grid;place-items:center;font-size:28px;font-weight:900">${esc(initials(r.title))}</div>`}<div class="release-meta"><span class="tag-year">${esc(r.type)} · ${r.year}</span><h3>${esc(r.title)}</h3><p>${esc(r.subtitle||'')}</p>${r.source?`<a href="${safeSrc(r.source)}" target="_blank" rel="noopener">Nguồn danh mục ↗</a>`:''}</div></div><div class="release-numbers"><div class="mini-metric"><small>Số bài</small><b>${tracks.length||r.expectedCount||0}</b></div><div class="mini-metric"><small>Stream có số liệu (${spotifyTotals.length}/${tracks.length})</small><b>${spotifyTotals.length?fmt(sum):'—'}</b></div></div><details><summary>Chi tiết view & stream từng bài</summary><div class="tracklist">${rows||'<p class="placeholder">Chưa xác minh tracklist.</p>'}</div></details></article>`}).join('')||'<p class="placeholder">Không tìm thấy album/EP.</p>';
+}
+function renderBars(el,history,platform){const target=$(el);if(!target)return;const daily=history.filter(x=>Number.isFinite(x.daily)).slice(-14);if(!daily.length){target.innerHTML='<p class="placeholder">Cần ít nhất hai ngày có số liệu. Lịch sử sẽ tích lũy từ lúc kích hoạt đồng bộ.</p>';return}const max=Math.max(...daily.map(x=>x.daily),1);target.innerHTML=`<div class="spark-bars">${daily.map(x=>`<div class="bar" style="height:${Math.max(3,x.daily/max*100)}%" data-tip="${esc(x.date)}: ${fmt(x.daily)} ${platform}"></div>`).join('')}</div><div class="chart-foot"><span>${esc(daily[0].date)}</span><span>Gần nhất: +${fmt(daily.at(-1).daily)} ${platform}</span><span>${esc(daily.at(-1).date)}</span></div>`}
+async function loadDaily(){
+ try{const r=await fetch('/api/daily',{cache:'no-store'});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Chưa cấu hình kho lịch sử');dailyData=d;
+ const s=spotifySnapshot(),y=youtubeSnapshot();const dt=s.sourceDate||s.fetchedAt||'chưa có';
+ $('#dailySpotifyTime').textContent='Nguồn: '+(s.source||'Kworb')+' · Ngày ghi nhận: '+dt;
+ $('#dailyYoutubeTime').textContent='Ngày chốt số liệu: '+(y.date||'chưa có');
+ const measured=(s.tracks||[]).filter(x=>Number.isFinite(x.streams));if(measured.length){$('#totalSP').textContent=fmt(measured.reduce((a,b)=>a+b.streams,0));notice('#spotifyNotice',`Đã ghi nhận ${measured.length} bài từ ${s.source||'Kworb'} · ngày ${dt}. Stream/ngày do nguồn cung cấp; tăng trưởng tính từ hai bản ghi đủ gần nhau.`,'good')}
+ renderVideos();renderSpotify();renderReleases();renderBars('#youtubeHistory',d.history?.youtube||[],'views');renderBars('#spotifyHistory',d.history?.spotify||[],'streams');
+ }catch(e){$('#dailySpotifyTime').textContent='Chưa có đồng bộ hằng ngày';$('#dailyYoutubeTime').textContent='Chưa có lịch sử';$('#youtubeHistory').innerHTML='<p class="placeholder">'+esc(e.message)+'</p>';$('#spotifyHistory').innerHTML='<p class="placeholder">'+esc(e.message)+'</p>';}
+}
+loadDaily();
